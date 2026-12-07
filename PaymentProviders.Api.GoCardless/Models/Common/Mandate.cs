@@ -44,7 +44,7 @@ public class Mandate
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>The earliest date that can be used as a <c>charge_date</c> on any newly created payment for this mandate. This value will change over time.</summary>
     [JsonProperty("next_possible_charge_date")]

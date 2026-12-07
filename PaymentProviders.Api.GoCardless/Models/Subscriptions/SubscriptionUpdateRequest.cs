@@ -16,7 +16,7 @@ public class SubscriptionUpdateRequest
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>Optional name for the subscription. This will be set as the description on each payment created. Must not exceed 255 characters.</summary>
     [JsonProperty("name")]

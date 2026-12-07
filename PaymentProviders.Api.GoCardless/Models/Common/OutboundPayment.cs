@@ -40,7 +40,7 @@ public class OutboundPayment
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>An optional reference that will appear on your customer's bank statement. The character limit for this reference is dependent on the scheme. Faster Payments 18 characters, including: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 &amp;amp;-./"</summary>
     [JsonProperty("reference")]

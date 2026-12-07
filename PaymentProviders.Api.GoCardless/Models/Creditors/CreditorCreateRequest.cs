@@ -21,7 +21,7 @@ public class CreditorCreateRequest
 
     /// <summary>Linked resources.</summary>
     [JsonProperty("links")]
-    public Dictionary<string, object>? Links { get; set; }
+    public Dictionary<string, string>? Links { get; set; }
 
     /// <summary>The creditor's trading name.</summary>
     [JsonProperty("name")]

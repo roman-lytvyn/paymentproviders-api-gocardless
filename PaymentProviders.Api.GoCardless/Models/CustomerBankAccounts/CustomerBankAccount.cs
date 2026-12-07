@@ -53,7 +53,7 @@ public class CustomerBankAccount
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>The result of the payer name verification check performed when the bank account was created. Only present if a check was performed.</summary>
     /// <seealso cref="CustomerBankAccountPayerNameVerificationResult"/>

@@ -16,7 +16,7 @@ public class MandateImportEntry
 
     /// <summary>Per-resource processing errors</summary>
     [JsonProperty("processing_errors")]
-    public Dictionary<string, object>? ProcessingErrors { get; set; }
+    public Dictionary<string, string>? ProcessingErrors { get; set; }
 
     /// <summary>A unique identifier for this entry, which you can use (once the import has been processed by GoCardless) to identify the records that have been created. Limited to 255 characters.</summary>
     [JsonProperty("record_identifier")]

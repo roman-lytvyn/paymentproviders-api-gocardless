@@ -32,11 +32,11 @@ public class GoCardlessEvent
 
     /// <summary>The metadata that was passed when making the API request that triggered the event (for instance, cancelling a mandate).</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>The metadata of the resource that the event is for. For example, this field will have the same value of the <c>mandate[metadata]</c> field on the response you would receive from performing a GET request on a mandate.</summary>
     [JsonProperty("resource_metadata")]
-    public Dictionary<string, object>? ResourceMetadata { get; set; }
+    public Dictionary<string, string>? ResourceMetadata { get; set; }
 
     /// <summary>The resource type for this event.</summary>
     /// <seealso cref="GoCardlessEventResourceType"/>

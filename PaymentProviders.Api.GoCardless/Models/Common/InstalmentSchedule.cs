@@ -25,7 +25,7 @@ public class InstalmentSchedule
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>Name of the instalment schedule, up to 100 chars. This name will also be copied to the payments of the instalment schedule if you use schedule-based creation.</summary>
     [JsonProperty("name")]
@@ -33,7 +33,7 @@ public class InstalmentSchedule
 
     /// <summary>If the status is <c>creation_failed</c>, this property will be populated with validation failures from the individual payments, arranged by the index of the payment that failed.</summary>
     [JsonProperty("payment_errors")]
-    public Dictionary<string, object>? PaymentErrors { get; set; }
+    public Dictionary<string, string>? PaymentErrors { get; set; }
 
     /// <summary>One of:</summary>
     /// <seealso cref="InstalmentScheduleStatus"/>

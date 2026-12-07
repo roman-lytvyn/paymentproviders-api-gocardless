@@ -37,7 +37,7 @@ public class PaymentCreateRequest
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>Indicates how a Variable Recurring Payment (VRP) is initiated, by or on behalf of the payer.</summary>
     /// <seealso cref="PaymentCreateRequestPsuInteractionType"/>

@@ -24,7 +24,7 @@ public class Webhook
 
     /// <summary>The request headers sent with the webhook</summary>
     [JsonProperty("request_headers")]
-    public Dictionary<string, object>? RequestHeaders { get; set; }
+    public Dictionary<string, string>? RequestHeaders { get; set; }
 
     /// <summary>The body of the response from the webhook URL</summary>
     [JsonProperty("response_body")]
@@ -40,7 +40,7 @@ public class Webhook
 
     /// <summary>The headers sent with the response from the webhook URL</summary>
     [JsonProperty("response_headers")]
-    public Dictionary<string, object>? ResponseHeaders { get; set; }
+    public Dictionary<string, string>? ResponseHeaders { get; set; }
 
     /// <summary>Boolean indicating the content of response headers was truncated</summary>
     [JsonProperty("response_headers_content_truncated")]

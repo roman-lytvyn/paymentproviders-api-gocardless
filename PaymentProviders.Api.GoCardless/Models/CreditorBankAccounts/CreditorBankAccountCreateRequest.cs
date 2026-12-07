@@ -45,7 +45,7 @@ public class CreditorBankAccountCreateRequest
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>Defaults to <c>true</c>. When this is set to <c>true</c>, it will cause this bank account to be set as the account that GoCardless will pay out to.</summary>
     [JsonProperty("set_as_default_payout_account")]

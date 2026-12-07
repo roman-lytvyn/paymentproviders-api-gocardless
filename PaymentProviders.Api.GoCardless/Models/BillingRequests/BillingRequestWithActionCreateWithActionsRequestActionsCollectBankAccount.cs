@@ -44,7 +44,7 @@ public class BillingRequestWithActionCreateWithActionsRequestActionsCollectBankA
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>A unique record such as an email address, mobile number or company number, that can be used to make and accept payments.</summary>
     [JsonProperty("pay_id")]

@@ -52,7 +52,7 @@ public class PayerAuthorisationCustomer
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>The customer's postal code.</summary>
     [JsonProperty("postal_code")]

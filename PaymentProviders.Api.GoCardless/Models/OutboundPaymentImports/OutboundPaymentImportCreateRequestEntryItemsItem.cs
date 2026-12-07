@@ -12,7 +12,7 @@ public class OutboundPaymentImportCreateRequestEntryItemsItem
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>ID of the customer bank account which receives the outbound payment.</summary>
     [JsonProperty("recipient_bank_account_id")]

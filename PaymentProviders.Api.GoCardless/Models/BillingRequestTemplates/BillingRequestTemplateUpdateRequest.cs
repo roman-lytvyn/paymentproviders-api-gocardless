@@ -20,7 +20,7 @@ public class BillingRequestTemplateUpdateRequest
 
     /// <summary>Key-value store of custom data that will be applied to the mandate created when this request is fulfilled. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("mandate_request_metadata")]
-    public Dictionary<string, object>? MandateRequestMetadata { get; set; }
+    public Dictionary<string, string>? MandateRequestMetadata { get; set; }
 
     /// <summary>A bank payment scheme. Currently "ach", "autogiro", "bacs", "becs", "becs_nz", "betalingsservice", "faster_payments", "pad", "pay_to" and "sepa_core" are supported. Optional for mandate only requests - if left blank, the payer will be able to select the currency/scheme to pay with from a list of your available schemes.</summary>
     [JsonProperty("mandate_request_scheme")]
@@ -32,7 +32,7 @@ public class BillingRequestTemplateUpdateRequest
 
     /// <summary>Key-value store of custom data. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>Name for the template. Provides a friendly human name for the template, as it is shown in the dashboard. Must not exceed 255 characters.</summary>
     [JsonProperty("name")]
@@ -52,7 +52,7 @@ public class BillingRequestTemplateUpdateRequest
 
     /// <summary>Key-value store of custom data that will be applied to the payment created when this request is fulfilled. Up to 3 keys are permitted, with key names up to 50 characters and values up to 500 characters.</summary>
     [JsonProperty("payment_request_metadata")]
-    public Dictionary<string, object>? PaymentRequestMetadata { get; set; }
+    public Dictionary<string, string>? PaymentRequestMetadata { get; set; }
 
     /// <summary>(Optional) A scheme used for Open Banking payments. Currently <c>faster_payments</c> is supported in the UK (GBP) and <c>sepa_credit_transfer</c> and <c>sepa_instant_credit_transfer</c> are supported in supported Eurozone countries (EUR). For Eurozone countries, <c>sepa_credit_transfer</c> is used as the default. Please be aware that <c>sepa_instant_credit_transfer</c> may incur an additional fee for your customer.</summary>
     [JsonProperty("payment_request_scheme")]
