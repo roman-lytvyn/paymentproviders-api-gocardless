@@ -29,6 +29,7 @@ public sealed partial class GoCardlessApiClient
 			? "https://api.gocardless.com"
 			: "https://api-sandbox.gocardless.com";
 		var httpClient = new HttpClient(handler) { BaseAddress = new Uri(address) };
+		httpClient.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.GoCardless", typeof(GoCardlessApiClient).Assembly.GetName().Version?.ToString(3)));
 		httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", settings.AccessToken);
 		httpClient.DefaultRequestHeaders.Add("GoCardless-Version", ApiVersion);
 		if (settings.Timeout != null)
