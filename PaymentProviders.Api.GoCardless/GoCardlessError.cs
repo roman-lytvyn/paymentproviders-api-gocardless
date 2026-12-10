@@ -6,7 +6,7 @@ public class GoCardlessError
 	/// <summary>What went wrong.</summary>
 	public string? Message { get; set; }
 
-	/// <summary>Kind of the error: <c>gocardless</c>, <c>invalid_api_usage</c>, <c>invalid_state</c> or <c>validation_failed</c>.</summary>
+	/// <summary>Kind of the error, one of <see cref="GoCardlessErrorTypes"/>.</summary>
 	public string? Type { get; set; }
 
 	/// <summary>The HTTP status code as GoCardless reports it.</summary>

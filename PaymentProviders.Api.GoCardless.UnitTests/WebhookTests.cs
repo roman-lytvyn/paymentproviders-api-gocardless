@@ -53,4 +53,26 @@ public class WebhookTests
 	{
 		Assert.Throws<ArgumentException>(() => new GoCardlessWebhookVerifier(""));
 	}
+
+	[Test]
+	public void ReadsSeveralEventsAndKeepsTimestampsAsText()
+	{
+		var body = """{"events":[{"id":"EV1","created_at":"2024-05-01T10:00:00.123Z","resource_type":"mandates","action":"active","links":{"mandate":"MD1"}},{"id":"EV2","resource_type":"payments","action":"created","links":{"payment":"PM1"}}],"meta":{"webhook_id":"WB2"}}""";
+
+		var webhook = GoCardlessWebhookVerifier.Parse(body);
+
+		Assert.That(webhook.Events.Select(e => e.Id), Is.EqualTo(new[] { "EV1", "EV2" }));
+		Assert.That(webhook.Events[0].CreatedAt, Is.EqualTo("2024-05-01T10:00:00.123Z"));
+		Assert.That(webhook.Events[0].Action, Is.EqualTo(GoCardlessEventActions.Active));
+		Assert.That(webhook.Events[1].Action, Is.EqualTo(GoCardlessEventActions.Created));
+		Assert.That(webhook.Meta!.WebhookId, Is.EqualTo("WB2"));
+	}
+
+	[Test]
+	public void ReadsAWebhookWithoutEvents()
+	{
+		var webhook = GoCardlessWebhookVerifier.Parse("""{"meta":{"webhook_id":"WB3"}}""");
+
+		Assert.That(webhook.Events, Is.Empty);
+	}
 }

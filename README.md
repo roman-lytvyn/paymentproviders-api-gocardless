@@ -2,6 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fgocardless?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/gocardless/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fgocardless?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/gocardless/-/pipelines)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Fgocardless%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/gocardless/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.GoCardless)](https://www.nuget.org/packages/PaymentProviders.Api.GoCardless)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.GoCardless)](https://www.nuget.org/packages/PaymentProviders.Api.GoCardless)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/gocardless/-/blob/main/LICENSE)
@@ -195,7 +196,7 @@ The library does not sign requests. If your account requires signed requests, ad
 
 ## Webhooks
 
-Create a webhook endpoint in the GoCardless Dashboard and check the signature on the **raw** request body before
+Create a webhook endpoint in the GoCardless Dashboard. The `Action` of an event is one of `GoCardlessEventActions`. Check the signature on the **raw** request body before
 trusting a webhook. One webhook carries several events:
 
 ```csharp
@@ -213,7 +214,7 @@ app.MapPost("/gocardless/events", async (HttpRequest request) =>
 
     foreach (var notification in GoCardlessWebhookVerifier.Parse(body).Events)
     {
-        if (notification.ResourceType == GoCardlessEventResourceType.Payments && notification.Action == "confirmed")
+        if (notification.ResourceType == GoCardlessEventResourceType.Payments && notification.Action == GoCardlessEventActions.Confirmed)
         {
             var paymentId = notification.Links!.Payment;
             // handle the payment
@@ -255,6 +256,23 @@ The unit tests need no GoCardless account:
 ```
 dotnet test PaymentProviders.Api.GoCardless.UnitTests
 ```
+
+The integration tests call the GoCardless sandbox with an access token of a sandbox account. Provide it through the
+`GOCARDLESS_ACCESS_TOKEN` environment variable (or a JSON file with an `accessToken` member, named by
+`GOCARDLESS_KEY_FILE`) and run:
+
+```
+dotnet test PaymentProviders.Api.GoCardless.IntegrationTests
+```
+
+Without a token these tests are skipped. GoCardless has no API to register a webhook endpoint, so the webhook tests need
+a webhook endpoint of the sandbox account that points to a channel of the webhook inbox: set `WEBHOOK_INBOX_URL`,
+`WEBHOOK_INBOX_TOKEN`, `GOCARDLESS_WEBHOOK_CHANNEL` and `GOCARDLESS_WEBHOOK_SECRET`. Each test waits for the real
+delivery and checks its signature.
+
+A run also writes `endpoints.txt` next to the test assembly: every endpoint of the client, marked as successful, as
+refused by GoCardless with the reason listed in `SandboxLimits.cs`, or as pending. The pipeline fails on an endpoint with
+neither a successful call nor a reason.
 
 ## License
 

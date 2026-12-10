@@ -4,8 +4,10 @@ using PaymentProviders.Api.GoCardless.Models;
 namespace PaymentProviders.Api.GoCardless.Webhooks;
 
 /// <summary>A webhook: one request of GoCardless carries a list of events.</summary>
+[JsonConverter(typeof(GoCardlessWebhookConverter))]
 public class GoCardlessWebhook
 {
+	/// <summary>The events; the <c>Action</c> of each is one of <see cref="GoCardlessEventActions"/>.</summary>
 	[JsonProperty("events")]
 	public List<GoCardlessEvent> Events { get; set; } = new();
 
