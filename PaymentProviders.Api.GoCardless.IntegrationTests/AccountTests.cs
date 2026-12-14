@@ -90,6 +90,23 @@ public class AccountTests : TestsBase
 	}
 
 	[Test]
+	public async Task Blocks_AreCreatedByReference()
+	{
+		var customerId = await CreateCustomerAsync();
+
+		var blocks = Ok(await Api.Blocks.BlockByRefAsync(new BlockBlockByRefRequest
+		{
+			ReferenceType = "customer",
+			ReferenceValue = customerId,
+			ReasonType = "no_intent_to_pay"
+		})).Blocks!;
+
+		Assert.That(blocks, Is.Not.Empty);
+		foreach (var block in blocks)
+			Ok(await Api.Blocks.DisableAsync(block.Id!));
+	}
+
+	[Test]
 	public async Task UnknownCustomer_IsNotFound()
 	{
 		Refused(await Api.Customers.GetAsync("CU00000000000"), GoCardlessErrorTypes.InvalidApiUsage);

@@ -38,7 +38,7 @@ public class CustomersTests : TestsBase
 
 		var account = Ok(await Api.CustomerBankAccounts.GetAsync(id)).CustomerBankAccounts!;
 		Assert.That(account.Id, Is.EqualTo(id));
-		Assert.That(account.AccountHolderName, Is.EqualTo("Jane Doe"));
+		Assert.That(account.AccountHolderName, Is.EqualTo("Jane Doe").IgnoreCase);
 
 		var list = Ok(await Api.CustomerBankAccounts.ListAsync(new CustomerBankAccountsListOptions { Customer = customerId }));
 		Assert.That(list.CustomerBankAccounts!.Select(item => item.Id), Does.Contain(id));

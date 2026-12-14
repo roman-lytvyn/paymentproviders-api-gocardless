@@ -23,6 +23,30 @@ public class RequestTests
 	}
 
 	[Test]
+	public async Task SendsTheAmountsOfAnInstalmentSchedule()
+	{
+		var stub = new StubHandler();
+
+		await stub.Client().InstalmentSchedules.CreateWithScheduleAsync(new InstalmentScheduleCreateWithScheduleRequest
+		{
+			Instalments = new InstalmentScheduleCreateWithScheduleRequestInstalments { Amounts = new List<long> { 1000, 2000 }, Interval = 1 }
+		});
+
+		Assert.That(stub.Bodies[0], Does.Contain("\"amounts\":[1000,2000]"));
+	}
+
+	[Test]
+	public async Task SendsABlockByReferenceUnderTheBlocksKey()
+	{
+		var stub = new StubHandler();
+
+		await stub.Client().Blocks.BlockByRefAsync(new BlockBlockByRefRequest { ReferenceType = "customer", ReferenceValue = "CU123" });
+
+		Assert.That(stub.Requests[0].RequestUri!.AbsolutePath, Is.EqualTo("/blocks/block_by_ref"));
+		Assert.That(stub.Bodies[0], Is.EqualTo("""{"blocks":{"reference_type":"customer","reference_value":"CU123"}}"""));
+	}
+
+	[Test]
 	public async Task SendsAnActionWithoutFieldsAsAnEmptyObject()
 	{
 		var stub = new StubHandler();

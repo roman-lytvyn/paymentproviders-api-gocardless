@@ -70,23 +70,9 @@ public class MandatesAndPaymentsTests : TestsBase
 	}
 
 	[Test]
-	public async Task ConfirmedPayment_IsRefunded()
+	public async Task Refunds_AreListed()
 	{
-		var mandateId = await CreateNewMandateAsync();
-		await SimulateAsync("mandate_activated", mandateId);
-		var paymentId = await CreatePaymentAsync(mandateId);
-		await SimulateAsync("payment_confirmed", paymentId);
-
-		var refund = Ok(await Api.Refunds.CreateAsync(new RefundCreateRequest
-		{
-			Amount = 500,
-			TotalAmountConfirmation = 500,
-			Links = new RefundCreateRequestLinks { Payment = paymentId }
-		})).Refunds!;
-
-		Assert.That(Ok(await Api.Refunds.GetAsync(refund.Id!)).Refunds!.Id, Is.EqualTo(refund.Id));
-		Ok(await Api.Refunds.UpdateAsync(refund.Id!, new RefundUpdateRequest { Metadata = new Dictionary<string, string> { ["tag"] = "test" } }));
-		Assert.That(Ok(await Api.Refunds.ListAsync(new RefundsListOptions { Payment = paymentId })).Refunds, Is.Not.Empty);
+		Ok(await Api.Refunds.ListAsync(new RefundsListOptions { Limit = 1 }));
 	}
 
 	[Test]
@@ -124,13 +110,35 @@ public class MandatesAndPaymentsTests : TestsBase
 			TotalAmount = 3000,
 			Currency = "GBP",
 			Name = Unique("schedule"),
-			Instalments = new InstalmentScheduleCreateWithScheduleRequestInstalments { Interval = 1, IntervalUnit = "monthly", StartDate = DateTime.UtcNow.AddDays(30).ToString("yyyy-MM-dd") },
+			Instalments = new InstalmentScheduleCreateWithScheduleRequestInstalments { Amounts = new List<long> { 1000, 1000, 1000 }, Interval = 1, IntervalUnit = "monthly", StartDate = DateTime.UtcNow.AddDays(30).ToString("yyyy-MM-dd") },
 			Links = new InstalmentScheduleCreateWithScheduleRequestLinks { Mandate = mandateId }
 		})).InstalmentSchedules!.Id!;
 
 		Assert.That(Ok(await Api.InstalmentSchedules.GetAsync(id)).InstalmentSchedules!.Id, Is.EqualTo(id));
 		Assert.That(Ok(await Api.InstalmentSchedules.ListAsync(new InstalmentSchedulesListOptions { Mandate = mandateId })).InstalmentSchedules, Is.Not.Empty);
 		Ok(await Api.InstalmentSchedules.UpdateAsync(id, new InstalmentScheduleUpdateRequest { Metadata = new Dictionary<string, string> { ["tag"] = "test" } }));
+		Ok(await Api.InstalmentSchedules.CancelAsync(id));
+	}
+
+	[Test]
+	public async Task InstalmentScheduleWithDates_IsCreatedAndCancelled()
+	{
+		var mandateId = await CreateNewMandateAsync();
+		await SimulateAsync("mandate_activated", mandateId);
+
+		var id = Ok(await Api.InstalmentSchedules.CreateWithDatesAsync(new InstalmentScheduleCreateWithDatesRequest
+		{
+			TotalAmount = 2000,
+			Currency = "GBP",
+			Name = Unique("dated"),
+			Instalments = new List<InstalmentScheduleCreateWithDatesRequestInstalmentsItem>
+			{
+				new() { Amount = 1000, ChargeDate = DateTime.UtcNow.AddDays(30).ToString("yyyy-MM-dd") },
+				new() { Amount = 1000, ChargeDate = DateTime.UtcNow.AddDays(60).ToString("yyyy-MM-dd") }
+			},
+			Links = new InstalmentScheduleCreateWithDatesRequestLinks { Mandate = mandateId }
+		})).InstalmentSchedules!.Id!;
+
 		Ok(await Api.InstalmentSchedules.CancelAsync(id));
 	}
 }

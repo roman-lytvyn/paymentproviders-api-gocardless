@@ -34,5 +34,5 @@ public sealed partial class BlocksService
 
     /// <summary>Creates new blocks for a given reference. By default blocks will be active. Returns 201 if at least one block was created. Returns 200 if there were no new blocks created.</summary>
     public Task<GoCardlessResponse<BlockListResponse>> BlockByRefAsync(BlockBlockByRefRequest? request = null, GoCardlessRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.BlocksApi.BlockByRef(GoCardlessBody.Wrap("data", request), _transport.Headers(requestOptions), cancellationToken));
+        _transport.SendAsync(_transport.BlocksApi.BlockByRef(GoCardlessBody.Wrap("blocks", request), _transport.Headers(requestOptions), cancellationToken));
 }

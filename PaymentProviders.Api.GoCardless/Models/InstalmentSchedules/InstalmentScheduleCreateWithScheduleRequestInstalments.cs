@@ -5,6 +5,10 @@ namespace PaymentProviders.Api.GoCardless.Models;
 /// <summary>Frequency of the payments you want to create, together with an array of payment amounts to be collected, with a specified start date for the first payment. See create (with schedule)</summary>
 public class InstalmentScheduleCreateWithScheduleRequestInstalments
 {
+    /// <summary>List of amounts of each instalment, in the lowest denomination for the currency (e.g. pence in GBP, cents in EUR).</summary>
+    [JsonProperty("amounts")]
+    public List<long>? Amounts { get; set; }
+
     /// <summary>Number of <c>interval_units</c> between charge dates. Must be greater than or equal to <c>1</c>.</summary>
     [JsonProperty("interval")]
     public long? Interval { get; set; }

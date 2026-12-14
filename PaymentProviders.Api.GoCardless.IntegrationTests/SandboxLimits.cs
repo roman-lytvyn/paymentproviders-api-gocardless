@@ -103,8 +103,10 @@ public static class SandboxLimits
 		Add(reasons, "Accepted only for a customer that GoCardless has asked for a date of birth, which no sandbox flow does.",
 			"POST /customers/{identity}/date_of_birth");
 
-		Add(reasons, "Needs a creditor to scope the call to, which only the partner endpoints create.",
-			"POST /instalment_schedules/create_with_dates");
+		Add(reasons, "The API answers 403 invalid_api_usage: this endpoint is disabled for the creditor of the account.",
+			"POST /refunds",
+			"GET /refunds/{identity}",
+			"PUT /refunds/{identity}");
 
 		return reasons;
 	}
