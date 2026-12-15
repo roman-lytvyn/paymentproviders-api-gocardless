@@ -22,7 +22,11 @@ dotnet add package PaymentProviders.Api.GoCardless
 
 ## Quick start
 
-Create an access token in the GoCardless Dashboard, then list your customers.
+1. Sign in to the [GoCardless sandbox dashboard](https://manage-sandbox.gocardless.com/) (the live dashboard is
+   https://manage.gocardless.com/).
+2. Open Developers > Create > Access token, choose read-write access and copy the token. It is shown only once. See
+   [Making your first request](https://developer.gocardless.com/getting-started/api/making-your-first-request).
+3. List your customers:
 
 ```csharp
 using PaymentProviders.Api.GoCardless;
