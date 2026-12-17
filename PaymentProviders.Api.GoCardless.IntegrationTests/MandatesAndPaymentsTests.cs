@@ -141,4 +141,34 @@ public class MandatesAndPaymentsTests : TestsBase
 
 		Ok(await Api.InstalmentSchedules.CancelAsync(id));
 	}
+
+	[Test]
+	public async Task FailedPayment_IsRetried()
+	{
+		var mandateId = await CreateNewMandateAsync();
+		await SimulateAsync("mandate_activated", mandateId);
+		var paymentId = await CreatePaymentAsync(mandateId);
+		await SimulateAsync("payment_failed", paymentId);
+
+		Ok(await Api.Payments.RetryAsync(paymentId));
+	}
+
+	[Test]
+	public async Task ExpiredMandate_IsReinstated()
+	{
+		var mandateId = await CreateNewMandateAsync();
+		await SimulateAsync("mandate_expired", mandateId);
+
+		Ok(await Api.Mandates.ReinstateAsync(mandateId));
+	}
+
+	[Test]
+	public async Task Payout_IsReadUpdatedAndItsItemsListed()
+	{
+		var payout = Ok(await Api.Payouts.ListAsync(new PayoutsListOptions { Limit = 1 })).Payouts!.First();
+
+		Assert.That(Ok(await Api.Payouts.GetAsync(payout.Id!)).Payouts!.Id, Is.EqualTo(payout.Id));
+		Ok(await Api.Payouts.UpdateAsync(payout.Id!, new PayoutUpdateRequest { Metadata = new Dictionary<string, string> { ["tag"] = "test" } }));
+		Ok(await Api.PayoutItems.ListAsync(new PayoutItemsListOptions { Payout = payout.Id }));
+	}
 }

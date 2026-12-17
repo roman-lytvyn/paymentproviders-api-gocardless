@@ -122,4 +122,21 @@ public class AccountTests : TestsBase
 
 		Refused(response);
 	}
+
+	[Test]
+	public async Task Webhooks_AreListedReadAndRetried()
+	{
+		var webhook = Ok(await Api.Webhooks.ListAsync(new WebhooksListOptions { Limit = 1 })).Webhooks!.First();
+
+		Assert.That(Ok(await Api.Webhooks.GetAsync(webhook.Id!)).Webhooks!.Id, Is.EqualTo(webhook.Id));
+		Ok(await Api.Webhooks.RetryAsync(webhook.Id!));
+	}
+
+	[Test]
+	public async Task MandatePdf_IsCreated()
+	{
+		var mandateId = await CreateNewMandateAsync();
+
+		Ok(await Api.MandatePdfs.CreateAsync(new MandatePdfCreateRequest { Links = new MandatePdfCreateRequestLinks { Mandate = mandateId } }));
+	}
 }

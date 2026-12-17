@@ -229,6 +229,9 @@ app.MapPost("/gocardless/events", async (HttpRequest request) =>
 });
 ```
 
+`notification.Details` is typed: `Cause`, `Origin` (`EventDetailsOrigin`), `Scheme` (`EventDetailsScheme`), `ReasonCode`, `WillAttemptRetry` and
+`NotRetriedReason` say why a payment failed or whether GoCardless retries it. `notification.Links` names the resource the event is about.
+
 ## Logging
 
 Implement [`IApiLogger`](https://git.lytvyn.org/payments/api/core/-/blob/main/PaymentProviders.Api.Core/IApiLogger.cs)
@@ -272,7 +275,9 @@ dotnet test PaymentProviders.Api.GoCardless.IntegrationTests
 Without a token these tests are skipped. GoCardless has no API to register a webhook endpoint, so the webhook tests need
 a webhook endpoint of the sandbox account that points to a channel of the webhook inbox: set `WEBHOOK_INBOX_URL`,
 `WEBHOOK_INBOX_TOKEN`, `GOCARDLESS_WEBHOOK_CHANNEL` and `GOCARDLESS_WEBHOOK_SECRET`. Each test waits for the real
-delivery and checks its signature.
+delivery and checks its signature. Real deliveries are received for the events of mandates (`created`, `active`, `submitted`, `failed`,
+`expired`, `transferred`) and of payments (`created`, `confirmed`, `failed`, `paid_out`, `charged_back`, `chargeback_settled`,
+`late_failure_settled`), caused by scenarios of the sandbox simulator.
 
 A run also writes `endpoints.txt` next to the test assembly: every endpoint of the client, marked as successful, as
 refused by GoCardless with the reason listed in `SandboxLimits.cs`, or as pending. The pipeline fails on an endpoint with
