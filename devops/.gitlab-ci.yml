@@ -103,7 +103,8 @@ integration-tests:
       # called directly.
       if [ -n "$GOCARDLESS_PROXY" ]; then
         export HTTPS_PROXY="$GOCARDLESS_PROXY"
-        export NO_PROXY="$(printf '%s' "$WEBHOOK_INBOX_URL" | sed -E 's#^[a-z]+://([^/:]+).*##'),localhost,127.0.0.1"
+        inbox_host="${WEBHOOK_INBOX_URL#*://}"
+        export NO_PROXY="${inbox_host%%/*},localhost,127.0.0.1"
       fi
       dotnet test "$INTEGRATION_TESTS" --configuration Release --no-build --logger "console;verbosity=normal" --collect:"XPlat Code Coverage" --results-directory TestResults/integration
     - |
