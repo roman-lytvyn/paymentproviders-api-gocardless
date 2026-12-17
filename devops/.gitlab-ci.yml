@@ -96,6 +96,7 @@ integration-tests:
         echo "Set the GOCARDLESS_ACCESS_TOKEN CI/CD variable to an access token of a GoCardless sandbox account"
         exit 1
       fi
+    - dotnet restore "$INTEGRATION_TESTS"
     - dotnet build "$INTEGRATION_TESTS" --configuration Release --no-restore
     - |
       # The sandbox rejects the runner network: when GOCARDLESS_PROXY is set the tests reach it
