@@ -25,6 +25,9 @@ public static class SandboxLimits
 		Add(reasons, "The API answers 403 for it: reading the bank details of a transferred mandate is open only to integrations that GoCardless has enabled for it.",
 			"GET /transferred_mandates/{identity}");
 
+		Add(reasons, "The API answers 500 for it on an expired mandate, so the call cannot be tested reliably in the sandbox.",
+			"POST /mandates/{identity}/actions/reinstate");
+
 		Add(reasons, "The API answers 422 although the customer has an email; the notification needs a setup of the account that the sandbox does not offer.",
 			"POST /billing_requests/{identity}/actions/notify");
 

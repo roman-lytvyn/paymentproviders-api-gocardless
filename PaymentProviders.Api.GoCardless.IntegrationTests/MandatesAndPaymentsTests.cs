@@ -154,15 +154,6 @@ public class MandatesAndPaymentsTests : TestsBase
 	}
 
 	[Test]
-	public async Task ExpiredMandate_IsReinstated()
-	{
-		var mandateId = await CreateNewMandateAsync();
-		await SimulateAsync("mandate_expired", mandateId);
-
-		Ok(await Api.Mandates.ReinstateAsync(mandateId));
-	}
-
-	[Test]
 	public async Task Payout_IsReadUpdatedAndItsItemsListed()
 	{
 		var payout = Ok(await Api.Payouts.ListAsync(new PayoutsListOptions { Limit = 1 })).Payouts!.First();
