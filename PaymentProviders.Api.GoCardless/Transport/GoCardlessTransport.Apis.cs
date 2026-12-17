@@ -1,0 +1,100 @@
+using System;
+using System.Net.Http;
+using PaymentProviders.Api.GoCardless.Services.Api;
+using Refit;
+
+namespace PaymentProviders.Api.GoCardless.Transport;
+
+internal sealed partial class GoCardlessTransport
+{
+    internal IGoCardlessBalancesApi BalancesApi { get; private set; } = null!;
+    internal IGoCardlessBankAccountDetailsApi BankAccountDetailsApi { get; private set; } = null!;
+    internal IGoCardlessBankAccountHolderVerificationsApi BankAccountHolderVerificationsApi { get; private set; } = null!;
+    internal IGoCardlessBankAuthorisationsApi BankAuthorisationsApi { get; private set; } = null!;
+    internal IGoCardlessBankDetailsLookupsApi BankDetailsLookupsApi { get; private set; } = null!;
+    internal IGoCardlessBillingRequestFlowsApi BillingRequestFlowsApi { get; private set; } = null!;
+    internal IGoCardlessBillingRequestsApi BillingRequestsApi { get; private set; } = null!;
+    internal IGoCardlessBillingRequestTemplatesApi BillingRequestTemplatesApi { get; private set; } = null!;
+    internal IGoCardlessBlocksApi BlocksApi { get; private set; } = null!;
+    internal IGoCardlessCreditorBankAccountsApi CreditorBankAccountsApi { get; private set; } = null!;
+    internal IGoCardlessCreditorsApi CreditorsApi { get; private set; } = null!;
+    internal IGoCardlessCurrencyExchangeRatesApi CurrencyExchangeRatesApi { get; private set; } = null!;
+    internal IGoCardlessCustomerBankAccountsApi CustomerBankAccountsApi { get; private set; } = null!;
+    internal IGoCardlessCustomerNotificationsApi CustomerNotificationsApi { get; private set; } = null!;
+    internal IGoCardlessCustomersApi CustomersApi { get; private set; } = null!;
+    internal IGoCardlessEventsApi EventsApi { get; private set; } = null!;
+    internal IGoCardlessExportsApi ExportsApi { get; private set; } = null!;
+    internal IGoCardlessFundsAvailabilityApi FundsAvailabilityApi { get; private set; } = null!;
+    internal IGoCardlessInstalmentSchedulesApi InstalmentSchedulesApi { get; private set; } = null!;
+    internal IGoCardlessInstitutionsApi InstitutionsApi { get; private set; } = null!;
+    internal IGoCardlessLogosApi LogosApi { get; private set; } = null!;
+    internal IGoCardlessMandateImportEntriesApi MandateImportEntriesApi { get; private set; } = null!;
+    internal IGoCardlessMandateImportsApi MandateImportsApi { get; private set; } = null!;
+    internal IGoCardlessMandatePdfsApi MandatePdfsApi { get; private set; } = null!;
+    internal IGoCardlessMandatesApi MandatesApi { get; private set; } = null!;
+    internal IGoCardlessNegativeBalanceLimitsApi NegativeBalanceLimitsApi { get; private set; } = null!;
+    internal IGoCardlessOutboundPaymentImportEntriesApi OutboundPaymentImportEntriesApi { get; private set; } = null!;
+    internal IGoCardlessOutboundPaymentImportsApi OutboundPaymentImportsApi { get; private set; } = null!;
+    internal IGoCardlessOutboundPaymentsApi OutboundPaymentsApi { get; private set; } = null!;
+    internal IGoCardlessPayerThemesApi PayerThemesApi { get; private set; } = null!;
+    internal IGoCardlessPaymentAccountsApi PaymentAccountsApi { get; private set; } = null!;
+    internal IGoCardlessPaymentAccountTransactionsApi PaymentAccountTransactionsApi { get; private set; } = null!;
+    internal IGoCardlessPaymentsApi PaymentsApi { get; private set; } = null!;
+    internal IGoCardlessPayoutItemsApi PayoutItemsApi { get; private set; } = null!;
+    internal IGoCardlessPayoutsApi PayoutsApi { get; private set; } = null!;
+    internal IGoCardlessRefundsApi RefundsApi { get; private set; } = null!;
+    internal IGoCardlessScenarioSimulatorsApi ScenarioSimulatorsApi { get; private set; } = null!;
+    internal IGoCardlessSchemeIdentifiersApi SchemeIdentifiersApi { get; private set; } = null!;
+    internal IGoCardlessSubscriptionsApi SubscriptionsApi { get; private set; } = null!;
+    internal IGoCardlessTaxRatesApi TaxRatesApi { get; private set; } = null!;
+    internal IGoCardlessTransferredMandatesApi TransferredMandatesApi { get; private set; } = null!;
+    internal IGoCardlessVerificationDetailsApi VerificationDetailsApi { get; private set; } = null!;
+    internal IGoCardlessWebhooksApi WebhooksApi { get; private set; } = null!;
+
+    private void CreateApis(Func<string, HttpClient> client, RefitSettings refitSettings)
+    {
+        BalancesApi = RestService.For<IGoCardlessBalancesApi>(client("default"), refitSettings);
+        BankAccountDetailsApi = RestService.For<IGoCardlessBankAccountDetailsApi>(client("default"), refitSettings);
+        BankAccountHolderVerificationsApi = RestService.For<IGoCardlessBankAccountHolderVerificationsApi>(client("default"), refitSettings);
+        BankAuthorisationsApi = RestService.For<IGoCardlessBankAuthorisationsApi>(client("default"), refitSettings);
+        BankDetailsLookupsApi = RestService.For<IGoCardlessBankDetailsLookupsApi>(client("default"), refitSettings);
+        BillingRequestFlowsApi = RestService.For<IGoCardlessBillingRequestFlowsApi>(client("default"), refitSettings);
+        BillingRequestsApi = RestService.For<IGoCardlessBillingRequestsApi>(client("default"), refitSettings);
+        BillingRequestTemplatesApi = RestService.For<IGoCardlessBillingRequestTemplatesApi>(client("default"), refitSettings);
+        BlocksApi = RestService.For<IGoCardlessBlocksApi>(client("default"), refitSettings);
+        CreditorBankAccountsApi = RestService.For<IGoCardlessCreditorBankAccountsApi>(client("default"), refitSettings);
+        CreditorsApi = RestService.For<IGoCardlessCreditorsApi>(client("default"), refitSettings);
+        CurrencyExchangeRatesApi = RestService.For<IGoCardlessCurrencyExchangeRatesApi>(client("default"), refitSettings);
+        CustomerBankAccountsApi = RestService.For<IGoCardlessCustomerBankAccountsApi>(client("default"), refitSettings);
+        CustomerNotificationsApi = RestService.For<IGoCardlessCustomerNotificationsApi>(client("default"), refitSettings);
+        CustomersApi = RestService.For<IGoCardlessCustomersApi>(client("default"), refitSettings);
+        EventsApi = RestService.For<IGoCardlessEventsApi>(client("default"), refitSettings);
+        ExportsApi = RestService.For<IGoCardlessExportsApi>(client("default"), refitSettings);
+        FundsAvailabilityApi = RestService.For<IGoCardlessFundsAvailabilityApi>(client("default"), refitSettings);
+        InstalmentSchedulesApi = RestService.For<IGoCardlessInstalmentSchedulesApi>(client("default"), refitSettings);
+        InstitutionsApi = RestService.For<IGoCardlessInstitutionsApi>(client("default"), refitSettings);
+        LogosApi = RestService.For<IGoCardlessLogosApi>(client("default"), refitSettings);
+        MandateImportEntriesApi = RestService.For<IGoCardlessMandateImportEntriesApi>(client("default"), refitSettings);
+        MandateImportsApi = RestService.For<IGoCardlessMandateImportsApi>(client("default"), refitSettings);
+        MandatePdfsApi = RestService.For<IGoCardlessMandatePdfsApi>(client("default"), refitSettings);
+        MandatesApi = RestService.For<IGoCardlessMandatesApi>(client("default"), refitSettings);
+        NegativeBalanceLimitsApi = RestService.For<IGoCardlessNegativeBalanceLimitsApi>(client("default"), refitSettings);
+        OutboundPaymentImportEntriesApi = RestService.For<IGoCardlessOutboundPaymentImportEntriesApi>(client("default"), refitSettings);
+        OutboundPaymentImportsApi = RestService.For<IGoCardlessOutboundPaymentImportsApi>(client("default"), refitSettings);
+        OutboundPaymentsApi = RestService.For<IGoCardlessOutboundPaymentsApi>(client("default"), refitSettings);
+        PayerThemesApi = RestService.For<IGoCardlessPayerThemesApi>(client("default"), refitSettings);
+        PaymentAccountsApi = RestService.For<IGoCardlessPaymentAccountsApi>(client("default"), refitSettings);
+        PaymentAccountTransactionsApi = RestService.For<IGoCardlessPaymentAccountTransactionsApi>(client("default"), refitSettings);
+        PaymentsApi = RestService.For<IGoCardlessPaymentsApi>(client("default"), refitSettings);
+        PayoutItemsApi = RestService.For<IGoCardlessPayoutItemsApi>(client("default"), refitSettings);
+        PayoutsApi = RestService.For<IGoCardlessPayoutsApi>(client("default"), refitSettings);
+        RefundsApi = RestService.For<IGoCardlessRefundsApi>(client("default"), refitSettings);
+        ScenarioSimulatorsApi = RestService.For<IGoCardlessScenarioSimulatorsApi>(client("default"), refitSettings);
+        SchemeIdentifiersApi = RestService.For<IGoCardlessSchemeIdentifiersApi>(client("default"), refitSettings);
+        SubscriptionsApi = RestService.For<IGoCardlessSubscriptionsApi>(client("default"), refitSettings);
+        TaxRatesApi = RestService.For<IGoCardlessTaxRatesApi>(client("default"), refitSettings);
+        TransferredMandatesApi = RestService.For<IGoCardlessTransferredMandatesApi>(client("default"), refitSettings);
+        VerificationDetailsApi = RestService.For<IGoCardlessVerificationDetailsApi>(client("default"), refitSettings);
+        WebhooksApi = RestService.For<IGoCardlessWebhooksApi>(client("default"), refitSettings);
+    }
+}
