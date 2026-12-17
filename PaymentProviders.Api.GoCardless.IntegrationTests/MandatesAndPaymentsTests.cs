@@ -117,7 +117,7 @@ public class MandatesAndPaymentsTests : TestsBase
 		Assert.That(Ok(await Api.InstalmentSchedules.GetAsync(id)).InstalmentSchedules!.Id, Is.EqualTo(id));
 		Assert.That(Ok(await Api.InstalmentSchedules.ListAsync(new InstalmentSchedulesListOptions { Mandate = mandateId })).InstalmentSchedules, Is.Not.Empty);
 		Ok(await Api.InstalmentSchedules.UpdateAsync(id, new InstalmentScheduleUpdateRequest { Metadata = new Dictionary<string, string> { ["tag"] = "test" } }));
-		Ok(await Api.InstalmentSchedules.CancelAsync(id));
+		Ok(await WhenReadyAsync(() => Api.InstalmentSchedules.CancelAsync(id)));
 	}
 
 	[Test]

@@ -33,6 +33,21 @@ public abstract class TestsBase
 		return response.Value!;
 	}
 
+	/// <summary>
+	/// Repeats a call that the sandbox refuses with <c>invalid_state</c> while the resource is still being set up, and
+	/// returns the first answer that is not that refusal.
+	/// </summary>
+	protected static async Task<GoCardlessResponse<T>> WhenReadyAsync<T>(Func<Task<GoCardlessResponse<T>>> call)
+	{
+		var response = await call();
+		for (var attempt = 0; attempt < 6 && response.Error?.Type == "invalid_state"; attempt++)
+		{
+			await Task.Delay(TimeSpan.FromSeconds(3));
+			response = await call();
+		}
+		return response;
+	}
+
 	/// <summary>Fails the test unless GoCardless refused the call with an error of the 4xx kind.</summary>
 	protected static void Refused(GoCardlessResponse response, string? type = null)
 	{
