@@ -96,7 +96,16 @@ integration-tests:
         echo "Set the GOCARDLESS_ACCESS_TOKEN CI/CD variable to an access token of a GoCardless sandbox account"
         exit 1
       fi
-    - dotnet test "$INTEGRATION_TESTS" --configuration Release --logger "console;verbosity=normal" --collect:"XPlat Code Coverage" --results-directory TestResults/integration
+    - dotnet build "$INTEGRATION_TESTS" --configuration Release --no-restore
+    - |
+      # The sandbox rejects the runner network: when GOCARDLESS_PROXY is set the tests reach it
+      # through that proxy. Restore and build above run without it, and the webhook inbox is
+      # called directly.
+      if [ -n "$GOCARDLESS_PROXY" ]; then
+        export HTTPS_PROXY="$GOCARDLESS_PROXY"
+        export NO_PROXY="$(printf '%s' "$WEBHOOK_INBOX_URL" | sed -E 's#^[a-z]+://([^/:]+).*##'),localhost,127.0.0.1"
+      fi
+      dotnet test "$INTEGRATION_TESTS" --configuration Release --no-build --logger "console;verbosity=normal" --collect:"XPlat Code Coverage" --results-directory TestResults/integration
     - |
       # Every endpoint needs a successful call or a reason listed in SandboxLimits.cs.
       cat "$ENDPOINT_REPORT"
