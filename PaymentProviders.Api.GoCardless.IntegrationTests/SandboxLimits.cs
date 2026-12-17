@@ -22,32 +22,11 @@ public static class SandboxLimits
 			"POST /branding/logos",
 			"POST /branding/payer_themes");
 
-		Add(reasons, "Follows a payout, which the sandbox creates only for payments that were paid out and then after a delay the tests do not wait for.",
-			"GET /payouts/{identity}",
-			"PUT /payouts/{identity}",
-			"GET /payout_items");
-
-		Add(reasons, "Needs a payment that failed and a mandate that can still collect it.",
-			"POST /payments/{identity}/actions/retry");
-
-		Add(reasons, "Needs a cancelled mandate that the bank allows to be reinstated.",
-			"POST /mandates/{identity}/actions/reinstate");
-
-		Add(reasons, "Needs a mandate that the customer moved to another bank, which no sandbox scenario simulates.",
+		Add(reasons, "The API answers 403 for it: reading the bank details of a transferred mandate is open only to integrations that GoCardless has enabled for it.",
 			"GET /transferred_mandates/{identity}");
 
-		Add(reasons, "A step of the hosted payment page, which the payer completes in the browser; an API call cannot take it for the payer.",
-			"POST /billing_request_flows/{identity}/actions/initialise",
-			"POST /billing_requests/create_with_actions",
-			"POST /billing_requests/{identity}/actions/choose_currency",
-			"POST /billing_requests/{identity}/actions/collect_bank_account",
-			"POST /billing_requests/{identity}/actions/collect_customer_details",
-			"POST /billing_requests/{identity}/actions/confirm_payer_details",
-			"POST /billing_requests/{identity}/actions/fallback",
-			"POST /billing_requests/{identity}/actions/fulfil",
-			"POST /billing_requests/{identity}/actions/notify",
-			"POST /billing_requests/{identity}/actions/select_institution",
-			"GET /billing_requests/{identity}/institutions");
+		Add(reasons, "The API answers 422 although the customer has an email; the notification needs a setup of the account that the sandbox does not offer.",
+			"POST /billing_requests/{identity}/actions/notify");
 
 		Add(reasons, "Needs a bank authorisation of the payer through Open Banking, which only a real bank login completes.",
 			"POST /bank_authorisations",
@@ -84,8 +63,7 @@ public static class SandboxLimits
 			"GET /negative_balance_limits",
 			"GET /funds_availability/{identity}");
 
-		Add(reasons, "Answers with a PDF or a file that exists only after a request of the account, so no call of the tests creates one.",
-			"POST /mandate_pdfs",
+		Add(reasons, "The API answers 403 invalid_api_usage: exports are disabled for the account.",
 			"GET /exports",
 			"GET /exports/{identity}");
 
@@ -94,11 +72,6 @@ public static class SandboxLimits
 
 		Add(reasons, "Needs the id of a tax rate, which the sandbox does not list for an account without a tax jurisdiction.",
 			"GET /tax_rates/{identity}");
-
-		Add(reasons, "Needs a webhook delivered to the endpoint of the account, which the delivery tests do only with an inbox; see WebhookDeliveryTests.",
-			"GET /webhooks",
-			"GET /webhooks/{identity}",
-			"POST /webhooks/{identity}/actions/retry");
 
 		Add(reasons, "Accepted only for a customer that GoCardless has asked for a date of birth, which no sandbox flow does.",
 			"POST /customers/{identity}/date_of_birth");
